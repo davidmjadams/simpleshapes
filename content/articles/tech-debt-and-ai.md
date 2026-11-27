@@ -13,9 +13,9 @@ image: "images/developer-struggles.jpg"
 
 Tech debt is evolving as AI takes over more of our coding.
 
-My last article, [“Technical debt is a good thing; it always was”](/articles/tech-debt-is-good/), talked about tech debt and why it can be a good thing. How it lets you borrow from the future to do more today.
+Recently I wrote [“Technical debt is a good thing; it always was”](/articles/tech-debt-is-good/), where I talked about tech debt and why it's a good thing. It lets you borrow from the future to do more today.
 
-That is still the case today, but AI is changing the costs of software development (in both time and money). Naturally, this has changed how we accumulate technical debt and how we pay it back. Some of the usual debt patterns are becoming much cheaper to deal with; others are becoming far more dangerous.
+This is the case more than ever, but AI is changing the costs of software development (in both time and money). Naturally, this has changed how we accumulate technical debt and how we pay it back. Some of the usual debt patterns are becoming much cheaper to deal with; others are becoming far more dangerous.
 
 ## The cost of doing things properly
 
