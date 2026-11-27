@@ -1,6 +1,6 @@
 ---
 title: "AI has changed technical debt. What is it now?"
-date: 2026-12-04
+date: 2026-11-27
 draft: false
 tags: ["product", "engineering"]
 description: ""

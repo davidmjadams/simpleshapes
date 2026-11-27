@@ -1,6 +1,6 @@
 ---
 title: "Technical debt is a good thing, it always was"
-date: 2026-11-27
+date: 2026-11-22
 draft: false
 tags: ["product", "engineering"]
 image: "images/bills-to-pay.jpg"
