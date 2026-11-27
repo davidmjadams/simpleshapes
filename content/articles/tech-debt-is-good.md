@@ -10,7 +10,7 @@ image: "images/bills-to-pay.jpg"
 
 # Technical debt is a good thing; it always was
 
-OK, hear me out. Technical debt matters more today than it ever has. With AI accelerating code production, the opportunities to dig a hole you can’t get out of have increased enormously. Tech debt plays an important role in AI coding, but I’ll cover this in a [follow-up article](/articles/tech-debt-and-ai/). First, it’s important to be clear about what technical debt is, and what it isn’t.
+OK, hear me out. Technical debt matters more today than ever. With AI accelerating code production, the opportunities to dig a hole you can’t get out of have increased enormously. Tech debt plays an important role in AI coding, but I’ll cover this in a [follow-up article](/articles/tech-debt-and-ai/). First, it’s important to be clear about what technical debt is, and what it isn’t.
 
 The idea of technical debt gets misused. People talk about it like credit card debt: spending money you don’t have on things you shouldn’t buy.
 
