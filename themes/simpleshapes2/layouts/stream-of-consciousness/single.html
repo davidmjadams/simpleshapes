@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="article-hero">
+    <div class="article-hero__text">
+      <ul class="article-meta">
+        {{ if not .Date.IsZero }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></li>{{ end }}
+        <li>{{ .ReadingTime }} min read</li>
+      </ul>
+      <h1 class="article-hero__title">{{ .Title }}</h1>
+    </div>
+  </header>
+</div>
+<article class="prose">
+  {{ .Content }}
+</article>
+<div class="wrap">
+  <p class="read-next"><a class="read-next__label" href="/stream-of-consciousness/">View entire stream →</a></p>
+</div>
+{{ end }}

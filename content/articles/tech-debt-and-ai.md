@@ -31,6 +31,8 @@ But just because something is cheap to build doesn’t mean it’s cheap to main
 
 Imagine a mechanical system that can do its job with five cogs. You wouldn’t use a hundred just because you could. Every additional part can wear out or fail. Software is the same. Each new abstraction, dependency or service introduces more moving parts.
 
+{{< fig-five-cogs >}}
+
 AI makes it tempting to build everything. If something only takes an hour, why not go nuts? But those additional moving parts need maintenance and create an extra surface for things to go wrong.
 
 You _can_ and should do more. But if you build more things without raising the quality bar, you’ve multiplied the old problems of poorly managed debt.
@@ -48,6 +50,8 @@ If you’ve got a slightly horrible module that does its job, is well contained,
 The problem comes when you need to change something and discover that you can’t do so without changing everything else. AI doesn’t really alter that principle. If anything, it makes it more important.
 
 If you develop good contracts and boundaries with robust testing layers, AI makes replacement much cheaper. If you don’t, you just stack more onto your house of cards.
+
+{{< fig-house-of-cards >}}
 
 ### Paying back debt, little by little
 
@@ -84,6 +88,8 @@ Debt can still be good if you can service it. But you can’t make sensible trad
 I use smaller projects to work at the bleeding edge of development, using approaches I’m not yet sure are ready for critical infrastructure like payments. While working on these, I’ve noticed how quickly they can go in the wrong direction if you’re not careful.
 
 You give an agent a task. It makes a nearly right decision, then it makes another decision based on that one. And another. Each decision seems reasonable in isolation, but the errors compound. Before long, you’ve gone much further off track than you expected.
+
+{{< fig-tipping-triangles >}}
 
 This is decision debt.
 

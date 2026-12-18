@@ -1,0 +1,3 @@
+{{- /* URL of the portrait at a given width. Context: the width in px. */ -}}
+{{- $img := resources.Get "images/david-portrait.jpg" -}}
+{{- return ($img.Resize (printf "%dx q80" .)).RelPermalink -}}

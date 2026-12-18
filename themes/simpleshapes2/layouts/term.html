@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="list-section list-section--page" aria-labelledby="list-title">
+    <div class="list-head">
+      <h1 id="list-title">Tag: {{ .Title }}</h1>
+      <div class="list-head__links"><a href="/tags/">All tags</a><a href="/articles/">All articles</a></div>
+    </div>
+    <ol class="rows">
+      {{ range $i, $p := .Pages.ByDate.Reverse }}
+        {{ partial "article-row.html" (dict "page" $p "n" (add $i 1)) }}
+      {{ end }}
+    </ol>
+  </section>
+</div>
+{{ end }}
