@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="article-hero">
+    <div class="article-hero__text">
+      <ul class="article-meta">
+        {{ if not .Date.IsZero }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></li>{{ end }}
+        <li>{{ .ReadingTime }} min read</li>
+        {{ range $i, $t := .GetTerms "tags" }}
+        <li><a class="chip chip--{{ add (mod $i 3) 1 }}" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a></li>
+        {{ end }}
+      </ul>
+      <h1 class="article-hero__title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="article-hero__deck{{ if gt (len .) 140 }} article-hero__deck--long{{ end }}">{{ . }}</p>{{ end }}
+      <div class="byline">
+        <img src="{{ partial "portrait-url.html" 120 }}" alt="" width="52" height="65">
+        <div class="byline__text"><span class="byline__name">David Adams</span><span class="cap">CPTO &amp; Co-Founder, PonchoPay</span></div>
+      </div>
+    </div>
+  </header>
+
+  {{- $sections := findRESubmatch `<h2 id="([^"]+)">(.*?)</h2>` .Content -}}
+  {{ if ge (len $sections) 2 }}
+  <nav class="toc" aria-label="Contents">
+    {{ range $i, $s := $sections }}
+    <a href="#{{ index $s 1 }}"><span>{{ printf "%02d" (add $i 1) }}</span><span>{{ index $s 2 | plainify | htmlUnescape }}</span></a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</div>
+
+<article class="prose">
+  {{ .Content }}
+</article>
+
+<div class="wrap">
+  {{- $articles := (where .Site.RegularPages "Section" "articles").ByDate.Reverse -}}
+  {{- $next := false -}}
+  {{- range $i, $p := $articles -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+      {{- if lt (add $i 1) (len $articles) -}}
+        {{- $next = index $articles (add $i 1) -}}
+      {{- else if gt $i 0 -}}
+        {{- $next = index $articles (sub $i 1) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{ with $next }}
+  <a class="read-next" href="{{ .RelPermalink }}">
+    <span class="read-next__label">Read next</span>
+    <span class="read-next__body">
+      <span class="read-next__title">{{ .Title }} →</span>
+      <span class="read-next__sub">{{ with .Description }}{{ . | truncate 140 }} · {{ end }}{{ .Date.Format "02 Jan 2006" }}</span>
+    </span>
+  </a>
+  {{ else }}
+  <div style="height: 96px"></div>
+  {{ end }}
+</div>
+{{ end }}

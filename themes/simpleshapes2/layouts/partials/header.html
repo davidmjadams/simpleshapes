@@ -1,0 +1,36 @@
+{{- $path := .RelPermalink -}}
+<header class="site-header">
+  <a class="brand" href="/" aria-label="SimpleShapes, home">
+    <svg width="74.04" height="20.90" viewBox="0 0 166.92 47.12" aria-hidden="true">
+      <g class="brand__fill">
+        <polygon points="-5.18,41.94 21.15,-3.67 47.49,41.94" fill="#FF0582"></polygon>
+        <rect x="57.49" y="-5.18" width="48.97" height="47.12" fill="#50E3C2"></rect>
+        <circle cx="139.10" cy="18.38" r="22.64" fill="#F8E71C"></circle>
+      </g>
+      <g stroke-width="4.46" stroke-miterlimit="4">
+        <polygon class="brand__line c-pink" points="3.87,44.89 26.34,5.97 48.80,44.89"></polygon>
+        <rect class="brand__line c-teal" x="64.90" y="2.23" width="44.51" height="42.66"></rect>
+        <circle class="brand__line c-yellow" cx="144.28" cy="23.56" r="20.41"></circle>
+      </g>
+    </svg>
+    <span class="brand__word">SimpleShapes</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="/" {{ if eq $path "/" }}aria-current="page"{{ end }}>Home</a></li>
+      <li><a href="/articles/" {{ if hasPrefix $path "/articles" }}aria-current="page"{{ end }}>Articles</a></li>
+      {{- $current := . }}
+      {{- range .Site.Menus.main }}
+      <li><a href="{{ .URL }}" {{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+      <li><a href="/index.xml">RSS</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour mode">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="theme-toggle__half" d="M12 2.5a9.5 9.5 0 0 0 0 19z"></path>
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+      </svg>
+      <span class="theme-toggle__label" aria-hidden="true"></span>
+    </button>
+  </nav>
+</header>

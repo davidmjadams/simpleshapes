@@ -4,3 +4,12 @@
 
 [build.environment]
   HUGO_VERSION = "0.156.0"
+
+# config.toml sets canonifyurls, so every link is absolute to baseURL.
+# Previews and branch deploys build against their own address instead,
+# otherwise they load CSS and images from the live site.
+[context.deploy-preview]
+  command = "hugo -b $DEPLOY_PRIME_URL"
+
+[context.branch-deploy]
+  command = "hugo -b $DEPLOY_PRIME_URL"
