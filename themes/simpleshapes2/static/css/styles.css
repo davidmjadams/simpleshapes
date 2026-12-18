@@ -914,48 +914,6 @@ a:hover {
   line-height: 1.2;
 }
 
-.article-art {
-  flex: 1 1 340px;
-  max-width: 440px;
-  position: relative;
-  aspect-ratio: 1 / 1;
-}
-
-.article-art > * {
-  position: absolute;
-}
-
-.article-art__dots {
-  right: 0;
-  top: 0;
-  width: 44%;
-  height: 30%;
-  background-image: radial-gradient(circle, var(--ink) 30%, transparent 34%);
-  background-size: 10px 10px;
-  opacity: 0.8;
-}
-
-.article-art__square {
-  left: 0;
-  top: 18%;
-  width: 64%;
-  height: auto;
-}
-
-.article-art__circle {
-  left: 36%;
-  top: 6%;
-  width: 54%;
-  height: auto;
-}
-
-.article-art__triangle {
-  left: 24%;
-  top: 50%;
-  width: 70%;
-  height: auto;
-}
-
 /* Contents, built from the article's h2s */
 .toc {
   display: grid;
