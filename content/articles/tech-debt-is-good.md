@@ -4,6 +4,7 @@ date: 2026-11-22
 draft: false
 tags: ["product", "engineering"]
 image: "images/bills-to-pay.jpg"
+pullquote: "Calling something an investment doesn’t make it one."
 ---
 
 ![Bills to pay on a desk](/images/bills-to-pay.jpg)

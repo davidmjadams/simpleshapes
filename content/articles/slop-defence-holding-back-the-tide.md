@@ -2,8 +2,9 @@
 title: "Slop Defence: holding back the tide"
 date: 2026-05-01
 draft: false
-tags: ["product", "engineering"]
+tags: ["AI", "engineering"]
 image: "images/slop-defence.jpg"
+pullquote: "It’s just unbelievably good at predicting the next token."
 ---
 
 ![Robot friend trying to avoid a slop house](/images/slop-defence.jpg)

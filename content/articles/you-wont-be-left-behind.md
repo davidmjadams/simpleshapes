@@ -2,8 +2,9 @@
 title: "You won't be left behind by AI"
 date: 2023-04-14T11:26:00Z
 draft: false
-tags: ["AI", "thoughts"]
+tags: ["AI"]
 image: "images/ai-ocean.jpg"
+pullquote: "Smart, talented, curious people will always prosper."
 ---
 
 I can't decide whether I should be excited or terrified by the current pace of AI developments. On thinking about it, the answer is yes.

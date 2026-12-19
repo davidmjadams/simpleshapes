@@ -2,8 +2,9 @@
 title: "Creating a high performing product organisation"
 date: 2019-10-14
 draft: false
-tags: "product"
+tags: ["product", "leadership", "process"]
 image: "images/fortune-cookie.jpg"
+pullquote: "Trust breeds empowerment, which breeds motivation and productivity."
 ---
 
 ![An open fortune cookie with the message "A plan you have been working on for a long time is beginning to take shape."](/images/fortune-cookie.jpg)

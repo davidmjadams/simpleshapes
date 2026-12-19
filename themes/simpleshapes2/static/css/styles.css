@@ -416,6 +416,13 @@ a:hover {
   padding: 64px 0 72px;
 }
 
+/* With a portrait, it stays to the right of the text at every width. */
+.hero--portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 38vw, 520px);
+  gap: 48px clamp(28px, 4.4vw, 64px);
+}
+
 .hero__text {
   flex: 999 1 600px;
   min-width: 0;
@@ -451,8 +458,6 @@ a:hover {
 }
 
 .collage {
-  flex: 1 1 420px;
-  max-width: 520px;
   position: relative;
   aspect-ratio: 1 / 1.02;
 }
@@ -503,6 +508,44 @@ a:hover {
   top: 55%;
   width: 58%;
   height: auto;
+}
+
+/* On phones the portrait shrinks to sit top right, beside the title,
+   so the facts and content start on the first screen. */
+@media (max-width: 600px) {
+  .hero--portrait {
+    grid-template-columns: minmax(0, 1fr) 36vw;
+    gap: 18px 14px;
+    padding: 28px 0 44px;
+  }
+  .hero--portrait .hero__text {
+    display: contents;
+  }
+  .hero--portrait .hero__text > .cap {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .hero--portrait .hero__title {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    font-size: clamp(42px, 12.4vw, 64px);
+  }
+  .collage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .hero--portrait .hero__lead,
+  .hero--portrait .hero__actions {
+    grid-column: 1 / -1;
+  }
+  .hero--portrait .hero__lead {
+    font-size: 24px;
+  }
+  .collage__frame {
+    transform: translate(6px, 6px);
+  }
 }
 
 .facts {
@@ -707,6 +750,12 @@ a:hover {
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
   text-decoration-color: var(--pink);
+}
+
+.row__quote {
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.4;
 }
 
 .row__meta {

@@ -12,7 +12,7 @@ facts:
     value: "PonchoPay"
     url: "https://www.ponchopay.com/"
   - label: "Experience"
-    value: "20+ years, zero-to-one"
+    value: "20+ years, zero to scale"
   - label: "Writes on"
     value: "Product strategy, engineering, practical AI"
 ---

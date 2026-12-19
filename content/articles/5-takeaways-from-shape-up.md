@@ -2,8 +2,9 @@
 title: "5 takeaways from Shape Up"
 date: 2019-07-25
 draft: false
-tags: "product"
+tags: ["product", "process"]
 description: "Takeaways from Shape Up: Stop Running in Circles and Ship Work that Matters, by Ryan Singer"
+pullquote: "I see Shape Up as agile done properly."
 ---
 
 A couple of weeks back [Ryan Singer](https://twitter.com/rjs/) from the Basecamp team released [Shape Up: Stop Running in Circles and Ship Work that Matters](https://basecamp.com/shapeup). An in-depth look at how they do product development at Basecamp. From the first few pages, I was hooked. The approach answers several product development questions I’ve struggled to come up with good answers to in the past. Below are the things that stayed with me from the book.
