@@ -2,7 +2,7 @@
 title: "Technical debt is a good thing, it always was"
 date: 2026-11-22
 draft: false
-tags: ["engineering", "product"]
+tags: ["product", "engineering"]
 image: "images/bills-to-pay.jpg"
 pullquote: "Calling something an investment doesn’t make it one."
 ---
