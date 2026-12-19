@@ -2,9 +2,10 @@
 title: "AI has changed technical debt. What is it now?"
 date: 2026-11-27
 draft: false
-tags: ["product", "engineering"]
+tags: ["AI", "engineering"]
 description: ""
 image: "images/developer-struggles.jpg"
+pullquote: "But just because something is cheap to build doesn’t mean it’s cheap to maintain."
 ---
 
 ![A developer struggles. Probably with some slop.](/images/developer-struggles.jpg)

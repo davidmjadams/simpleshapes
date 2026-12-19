@@ -3,6 +3,7 @@ title: "The drunkars walk: the impact of luck in startup success"
 date: 2019-10-21
 draft: true
 image: "images/roulette.jpg"
+tags: ["startups"]
 ---
 
 ![Casino roulette sign](/images/roulette.jpg)

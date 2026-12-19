@@ -3,6 +3,8 @@ title: "Here goes nothing"
 date: 2019-07-12
 draft: false
 description: "The first article in my attempt to write regularly."
+tags: ["writing"]
+pullquote: "I enjoy the writing, not so much the publishing."
 ---
 
 I’m going to attempt to write weekly.

@@ -2,9 +2,10 @@
 title: "The red alert approach to product development"
 date: 2019-08-23
 draft: false
-tags: "product"
+tags: ["product", "process"]
 description: "Building products is hard, the Command & Conquer: Red Alert approach to product development keeps me sane."
 image: "images/command-and-conquer.jpg"
+pullquote: "It’s better to solve a few problems exceptionally than many problems poorly."
 ---
 
 ![Screen shot of Command and Conquer: Red Alert game play](/images/command-and-conquer.jpg)

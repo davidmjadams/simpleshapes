@@ -2,7 +2,7 @@
 title: "The myth of certainty"
 date: 2021-12-07
 draft: true
-tags: ["product", "startups", "process"]
+tags: ["product", "startups"]
 image: "images/some-image.jpg"
 ---
 

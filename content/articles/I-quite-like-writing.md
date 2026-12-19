@@ -2,7 +2,8 @@
 title: "I just quite like writing"
 date: 2022-05-05T11:26:00Z
 draft: false
-tags: "thoughts"
+tags: ["writing"]
+pullquote: "I prefer a low key profile. I just quite like writing."
 ---
 
 Every now and again, I try to write regularly, or be active on Twitter. Following the advice, you see everywhere about how to build an audience or whatever.

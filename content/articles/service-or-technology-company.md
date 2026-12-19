@@ -2,7 +2,8 @@
 title: "Are you starting a service or technology company?"
 date: 2022-01-26T16:47:00Z
 draft: false
-tags: "thoughts"
+tags: ["startups"]
+pullquote: "It's easy enough to wizard-of-oz a service company."
 ---
 
 You can describe any new startup as either a service company or a technology company. 

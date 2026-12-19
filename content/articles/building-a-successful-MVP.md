@@ -2,8 +2,9 @@
 title: "Building a successful MVP"
 date: 2018-12-17
 draft: false
-tags: ["startups", "product"]
+tags: ["product", "startups"]
 description: "How to build a minimum viable product without wasting time and losing focus."
+pullquote: "There is a limit to productivity that you can’t get around by sleeping under your desk."
 ---
 
 ![Princess Bride - "You keep using that word. I do not think it means what you think it means"](https://media.giphy.com/media/N7FeGLHjVsDQY/giphy.gif)

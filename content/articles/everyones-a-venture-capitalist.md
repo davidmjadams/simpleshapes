@@ -2,7 +2,7 @@
 title: "Everyone's a venture capitalist"
 date: 2020-01-09T10:14:00Z
 draft: true
-tags: "stream"
+tags: ["startups"]
 ---
 
 JFK's father, Joe Kennedy, made a lot of money in the 1929 stock market crash.

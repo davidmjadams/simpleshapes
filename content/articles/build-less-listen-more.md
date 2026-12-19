@@ -4,6 +4,7 @@ date: 2021-12-17
 draft: false
 tags: ["product", "startups"]
 image: "images/listen-more.jpg"
+pullquote: "You can’t build your way to product-market fit."
 ---
 
 ![Scrabble pieces spelling out "listen more"](/images/listen-more.jpg)
