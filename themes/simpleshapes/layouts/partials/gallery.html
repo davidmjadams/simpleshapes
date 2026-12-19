@@ -1,7 +1,7 @@
-<ul class="ui-list gallery">
-  {{ range .}}
+<ul class="gallery">
+  {{ range . }}
   <li class="gallery__item">
-      <img class="gallery__image" src="{{ .image }}?nf_resize=fit&w=225" alt="{{ .title }} logo" width="225"/>
+    <img class="gallery__image" src="{{ .image }}?nf_resize=fit&w=450" alt="{{ .title }} logo" width="225" height="225" loading="lazy">
   </li>
   {{ end }}
 </ul>

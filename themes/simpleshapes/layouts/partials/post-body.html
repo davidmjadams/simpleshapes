@@ -1,0 +1,12 @@
+{{- /* The page header already shows the title, so drop a leading H1 the
+       Markdown repeats (an optional lead image before it is kept). */ -}}
+{{- $content := replaceRE `^(\s*(?:<p>\s*<img[^>]*>\s*</p>\s*)?)<h1[^>]*>.*?</h1>` "$1" .Content 1 -}}
+{{- $h2s := findRE `<h2[^>]*>` $content -}}
+{{ if ge (len $h2s) 3 }}
+<div class="wrap">
+  <div class="toc" aria-label="Contents">{{ .TableOfContents }}</div>
+</div>
+{{ end }}
+<div class="prose">
+  {{ $content | safeHTML }}
+</div>

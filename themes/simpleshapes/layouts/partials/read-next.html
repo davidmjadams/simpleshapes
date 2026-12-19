@@ -1,0 +1,22 @@
+{{- $section := where .Site.RegularPages "Section" .Section -}}
+{{- $pages := $section.ByDate.Reverse -}}
+{{- $next := false -}}
+{{- $found := false -}}
+{{- range $pages -}}
+  {{- if and $found (not $next) -}}{{- $next = . -}}{{- end -}}
+  {{- if eq .RelPermalink $.RelPermalink -}}{{- $found = true -}}{{- end -}}
+{{- end -}}
+{{- if not $next -}}{{- range first 1 $pages -}}{{- if ne .RelPermalink $.RelPermalink -}}{{- $next = . -}}{{- end -}}{{- end -}}{{- end -}}
+{{ with $next }}
+<div class="wrap">
+  <a class="next" href="{{ .Permalink }}">
+    <span class="next__label">Read next</span>
+    <span class="next__body">
+      <span class="next__title">{{ .Title }} →</span>
+      <span class="next__sub">{{ with .Params.pullquote }}“{{ . }}” · {{ end }}{{ .Date.Format "02 Jan 2006" }}</span>
+    </span>
+  </a>
+</div>
+{{ else }}
+<div style="height: 88px"></div>
+{{ end }}

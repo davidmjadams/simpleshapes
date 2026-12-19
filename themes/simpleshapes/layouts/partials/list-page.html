@@ -1,0 +1,12 @@
+{{- /* Context: dict "title" string "pages" Pages "links" bool */ -}}
+<div class="wrap page-top">
+  <div class="list-head">
+    <h1>{{ .title }}</h1>
+    {{ if .links }}<div class="list-head__links"><a href="/tags">Browse by tag</a><a href="/index.xml">RSS feed</a></div>{{ end }}
+  </div>
+  <ol class="rows">
+    {{ range $i, $p := .pages }}
+    {{ partial "article-row.html" (dict "page" $p "n" (add $i 1)) }}
+    {{ end }}
+  </ol>
+</div>

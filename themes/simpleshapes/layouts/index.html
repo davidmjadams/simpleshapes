@@ -1,42 +1,54 @@
-<!DOCTYPE html>
-<html ⚡ lang="en">
-  {{- partial "head.html" . -}}
-  <body>
-    <div class="wrapper">
-      {{- partial "header.html" . -}}
-      {{- partial "menu.html" . -}}
-      <div  class="content">
-      <section class="bio">
-        <img class="ping bio__image" src="{{.Params.profile}}" alt="David Adams" width="200" />
-        {{ .Content }}
-        {{- partial "contact.html" (dict "location" "page" ) -}}
-      </section>
-      <section>
-        {{ $pages := where .Site.RegularPages "Section" "articles"}}
-        {{ if len $pages }}
-        <h1>Recent Articles</h1>
-        {{end}}
-        <ul class="ui-list">
-          {{ range first 5 (where .Site.RegularPages.ByDate.Reverse "Section" "articles") }}
-          <li>
-            <div>
-              <div>
-                <h2 class="h--list"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
-                <div class="subhead"><time>{{ .Date.Format "02 Jan 2006" }}</time></div>
-              </div>
-            </div>
-          </li>
-          {{ end }}
-          {{ if gt (len $pages) 5 }}
-          <div class="more-link">
-              <a href="/articles">View all articles</a> &bull;
-              <a href="https://simpleshapes.io/index.xml">RSS feed</a>
-          </div>
-          {{end}}
-        </ul>
-      </section>
+{{ define "content" }}
+{{- $articles := (where .Site.RegularPages "Section" "articles").ByDate.Reverse -}}
+<div class="wrap">
+  <section class="hero">
+    <div class="hero__text">
+      <span class="cap">{{ .Params.kicker | default "The home of David Adams" }}</span>
+      <h1>{{ .Params.headline | default "Hi, I’m David." }}</h1>
+      {{ with .Params.lede }}<p class="hero__lede">{{ . }}</p>{{ end }}
+      <div class="hero__cta">
+        {{ with index $articles 0 }}<a class="stamp stamp--solid" href="{{ .Permalink }}">Read the latest →</a>{{ end }}
+        <a class="stamp" href="/articles">All articles</a>
+      </div>
     </div>
-    {{- partial "footer.html" . -}}
+    <div class="portrait">
+      <div class="portrait__dots" aria-hidden="true"></div>
+      <svg class="shp portrait__circle" viewBox="0 0 100 100" aria-hidden="true" style="--c:#F8E71C"><circle class="f" cx="50" cy="50" r="50" filter="url(#dgrain)"></circle><circle class="o" cx="50" cy="50" r="50" stroke-width="2.5" vector-effect="non-scaling-stroke" transform="translate(5 5)"></circle></svg>
+      <img class="portrait__photo" src="{{ .Params.profile | default "/images/david-headshot.jpg" }}" alt="David Adams" width="1122" height="1402">
+      <div class="portrait__frame" aria-hidden="true"></div>
+      <svg class="shp portrait__tri" viewBox="0 0 100 86" aria-hidden="true" style="--c:#FF0582"><polygon class="f" points="50,0 100,86 0,86" filter="url(#dgrain)"></polygon><polygon class="o" points="50,0 100,86 0,86" stroke-width="2.5" vector-effect="non-scaling-stroke" transform="translate(5 5)"></polygon></svg>
     </div>
-  </body>
-</html>
+  </section>
+
+  {{ with .Params.facts }}
+  <dl class="facts">
+    {{ range . }}
+    <div><dt class="cap">{{ .label }}</dt><dd>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .value }}{{ with .url }}</a>{{ end }}</dd></div>
+    {{ end }}
+  </dl>
+  {{ end }}
+
+  <section class="about">
+    <div class="about__text">
+      <span class="cap">About</span>
+      {{ with .Params.about }}<p class="about__lede">{{ . }}</p>{{ end }}
+      <div class="about__body">{{ .Content }}</div>
+    </div>
+    {{ partial "three-shapes.html" . }}
+  </section>
+
+  {{ if $articles }}
+  <section>
+    <div class="list-head">
+      <h2>Recent articles</h2>
+      <div class="list-head__links"><a href="/articles">View all articles →</a><a href="/index.xml">RSS feed</a></div>
+    </div>
+    <ol class="rows">
+      {{ range $i, $p := first 5 $articles }}
+      {{ partial "article-row.html" (dict "page" $p "n" (add $i 1)) }}
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+</div>
+{{ end }}
