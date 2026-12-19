@@ -10,10 +10,14 @@
   </svg>
   <div class="row__body">
     <a class="row__title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+    {{- with $p.Params.pullquote }}
+    <span class="row__quote">“{{ . }}”</span>
+    {{- else }}
     <span class="row__meta">
       {{- range $i, $t := $p.GetTerms "tags" }}{{ if $i }} · {{ end }}{{ $t.LinkTitle }}{{ end -}}
       {{- if $p.GetTerms "tags" }} · {{ end }}{{ $p.ReadingTime }} min read
     </span>
+    {{- end }}
   </div>
   <time class="row__date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "02 Jan 2006" }}</time>
 </li>

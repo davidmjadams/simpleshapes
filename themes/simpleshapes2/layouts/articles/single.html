@@ -49,7 +49,7 @@
     <span class="read-next__label">Read next</span>
     <span class="read-next__body">
       <span class="read-next__title">{{ .Title }} →</span>
-      <span class="read-next__sub">{{ with .Description }}{{ . | truncate 140 }} · {{ end }}{{ .Date.Format "02 Jan 2006" }}</span>
+      <span class="read-next__sub">{{ with .Params.pullquote }}“{{ . }}” · {{ else }}{{ with .Description }}{{ . | truncate 140 }} · {{ end }}{{ end }}{{ .Date.Format "02 Jan 2006" }}</span>
     </span>
   </a>
   {{ else }}

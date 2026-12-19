@@ -15,7 +15,7 @@
 {{- $articles := (where .Site.RegularPages "Section" "articles").ByDate.Reverse -}}
 
 <div class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero--portrait" aria-labelledby="hero-title">
     <div class="hero__text">
       {{ with .Params.tagline }}<span class="cap">{{ . }}</span>{{ end }}
       <h1 class="hero__title" id="hero-title">{{ $title | default .Site.Title }}</h1>
