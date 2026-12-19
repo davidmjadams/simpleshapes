@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="page" aria-labelledby="page-title">
+    <div class="list-head">
+      <h1 id="page-title">{{ .Title }}</h1>
+    </div>
+    <div class="prose">{{ .Content }}</div>
+    <ul class="gallery">
+      {{ range .Params.logos }}
+      <li><img src="{{ .image }}?nf_resize=fit&w=450" alt="{{ .title }} logo" width="225"></li>
+      {{ end }}
+    </ul>
+  </section>
+</div>
+{{ end }}

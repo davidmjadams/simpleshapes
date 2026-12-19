@@ -1,7 +1,19 @@
 {{ define "content" }}
-<article>
-  <div class="wrap">{{ partial "post-header.html" . }}</div>
-  {{ partial "post-body.html" . }}
+<article class="article">
+  <header class="article__header">
+  <h1 class="h--highlight">{{ .Title }}</h1>
+  {{ if not .Date.IsZero }}
+  <div class="subhead">
+    <time>{{ .Date.Format "02 Jan 2006" }}</time> &bull; {{ .ReadingTime }} min read
+  </div>
+  {{ end }}
+</header>
+  <div class="article__content">
+    {{ .Content }}
+  </div>
 </article>
-{{ partial "read-next.html" . }}
+<div class="more-link">
+  <a href="/stream-of-consciousness">View enitre stream</a>
+</div>
+{{- partial "contact.html" (dict "location" "footer" ) -}}
 {{ end }}

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="page" aria-labelledby="list-title">
+    <div class="list-head">
+      <h1 id="list-title">Tags</h1>
+      <div class="list-head__links"><a href="/articles/">All articles</a></div>
+    </div>
+    <ul class="tag-cloud">
+      {{ range .Data.Terms.Alphabetical }}
+      <li><a class="stamp" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a></li>
+      {{ end }}
+    </ul>
+  </section>
+</div>
+{{ end }}

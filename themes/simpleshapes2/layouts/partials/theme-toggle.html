@@ -1,0 +1,49 @@
+<script>
+(function () {
+  var root = document.documentElement;
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+  var buttons = document.querySelectorAll("[data-theme-toggle]");
+
+  function current() {
+    return root.getAttribute("data-theme") || (media.matches ? "dark" : "light");
+  }
+
+  function label() {
+    var next = current() === "dark" ? "light" : "dark";
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-label", "Switch to " + next + " mode");
+    });
+  }
+
+  function apply(theme) {
+    var device = media.matches ? "dark" : "light";
+    try {
+      // Picking what the device already uses goes back to following the device.
+      if (theme === device) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", theme);
+    } catch (e) {}
+    if (theme === device) root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    label();
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      apply(current() === "dark" ? "light" : "dark");
+    });
+  });
+
+  // Device setting changed while the page is open, with no saved choice.
+  media.addEventListener("change", label);
+
+  // Keep other open tabs in step.
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "theme") return;
+    if (e.newValue === "light" || e.newValue === "dark") root.setAttribute("data-theme", e.newValue);
+    else root.removeAttribute("data-theme");
+    label();
+  });
+
+  label();
+})();
+</script>

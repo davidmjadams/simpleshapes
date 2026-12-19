@@ -1,7 +1,6 @@
 {{ define "content" }}
-<div class="wrap page-top">
-  <div class="list-head"><h1>{{ .Title }}</h1></div>
-</div>
-<div class="prose" style="padding-top: 40px">{{ .Content }}</div>
-<div class="wrap" style="padding-bottom: 112px">{{ partial "gallery.html" .Params.logos }}</div>
-{{ end }}
+<h1 class="page-content h--highlight">{{ .Title }}</h1>
+{{ .Content }}
+{{ partial "gallery.html" .Params.logos . }}
+
+{{end}}
